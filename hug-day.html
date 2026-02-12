@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hug Day ❤️</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Dancing Script', cursive;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #ffc3a0);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  max-width: 500px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.5em;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+input {
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  width: 70%;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ff4d6d;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Hug Animation */
+.hug {
+  font-size: 60px;
+  animation: hugMove 2s infinite ease-in-out;
+}
+
+@keyframes hugMove {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+.music-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🤗 Happy Hug Day 🤗</h1>
+  <p>Enter your love's name</p>
+  <input type="text" id="name" placeholder="Her Name">
+  <br>
+  <button onclick="startHug()">Send Hug 💞</button>
+
+  <div id="message" class="hidden">
+    <div class="hug">🤍❤️🤍</div>
+    <h2 id="loveText"></h2>
+    <p>
+      "A hug is not just an embrace,<br>
+      it's a silent way of saying —<br>
+      👉 You mean the world to me ❤️"
+    </p>
+  </div>
+</div>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<audio id="music" loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<script>
+function startHug() {
+  const name = document.getElementById("name").value;
+  if(name.trim() === "") {
+    alert("Enter her name ❤️");
+    return;
+  }
+
+  document.getElementById("loveText").innerText =
+    "A warm hug for you, " + name + " 🤗❤️";
+
+  document.getElementById("message").classList.remove("hidden");
+  createHearts();
+}
+
+function toggleMusic() {
+  const music = document.getElementById("music");
+  if (music.paused) music.play();
+  else music.pause();
+}
+
+function createHearts() {
+  for(let i=0;i<20;i++){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3+Math.random()*3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
